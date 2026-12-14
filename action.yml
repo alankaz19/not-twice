@@ -1,0 +1,19 @@
+name: not-twice
+description: Fail the build when lines added in a pull request break one of your project's own rules
+branding:
+  icon: shield
+  color: purple
+inputs:
+  base:
+    description: Ref to compare against (default - the pull request's base, or the commit before the push)
+    default: ${{ github.event.pull_request.base.sha || github.event.before }}
+  config:
+    description: Rules file (default not-twice.config.mjs at the repository root)
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:   # inputs go through the environment, never interpolated into the script
+        NT_BASE: ${{ inputs.base }}
+        NT_CONFIG: ${{ inputs.config }}
+      run: node "$GITHUB_ACTION_PATH/not-twice.mjs" ${NT_BASE:+--base "$NT_BASE"} ${NT_CONFIG:+--config "$NT_CONFIG"}

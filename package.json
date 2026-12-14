@@ -1,0 +1,13 @@
+{
+  "name": "not-twice",
+  "version": "0.1.0",
+  "description": "Turn a correction you gave your coding agent into a check that only bites newly added lines",
+  "type": "module",
+  "bin": { "not-twice": "not-twice.mjs" },
+  "files": ["not-twice.mjs"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "keywords": ["lint", "ratchet", "diff", "coding-agent", "codex", "claude-code", "agents-md", "git-hooks", "legacy-code"],
+  "repository": { "type": "git", "url": "git+https://github.com/alankaz19/not-twice.git" },
+  "license": "MIT"
+}
