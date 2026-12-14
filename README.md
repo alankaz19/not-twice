@@ -115,7 +115,7 @@ exec npx not-twice
 - uses: actions/checkout@v4
   with:
     fetch-depth: 0          # the merge base needs history
-- uses: alankaz19/not-twice@v1
+- uses: alankaz19/not-twice@v0
 ```
 
 Violations show up as annotations on the pull request's diff.
