@@ -33,12 +33,17 @@ export default [
 ]
 ```
 
-Then:
+Install it from GitHub (it is not on npm yet) and run it:
 
 ```sh
-npx not-twice          # check the lines added since the default branch
-npx not-twice test     # check that every rule matches its own examples
+npm install -g github:alankaz19/not-twice
+
+not-twice          # check the lines added since the default branch
+not-twice test     # check that every rule matches its own examples
 ```
+
+In a Node project you can make it a dev dependency instead, `npm install -D github:alankaz19/not-twice`,
+and call it as `npx not-twice`.
 
 ```text
 src/Invoice.java:42  no-float-money
@@ -93,20 +98,20 @@ chance per turn, so a rule it cannot satisfy does not loop forever.
 Codex CLI, in `.codex/hooks.json` (review it once with `/hooks`):
 
 ```json
-{ "hooks": { "Stop": [ { "hooks": [ { "type": "command", "command": "npx not-twice --hook", "timeout": 60 } ] } ] } }
+{ "hooks": { "Stop": [ { "hooks": [ { "type": "command", "command": "not-twice --hook", "timeout": 60 } ] } ] } }
 ```
 
 Claude Code, in `.claude/settings.json`:
 
 ```json
-{ "hooks": { "Stop": [ { "hooks": [ { "type": "command", "command": "npx not-twice --hook" } ] } ] } }
+{ "hooks": { "Stop": [ { "hooks": [ { "type": "command", "command": "not-twice --hook" } ] } ] } }
 ```
 
 **As a git hook.** In `.git/hooks/pre-push`:
 
 ```sh
 #!/bin/sh
-exec npx not-twice
+exec not-twice
 ```
 
 **In CI.** A hook can be skipped, a required check cannot:
@@ -127,7 +132,7 @@ Add this to your `AGENTS.md` or `CLAUDE.md`:
 ```markdown
 When I correct a pattern in code you wrote, add a rule for it to `not-twice.config.mjs`.
 Use the line you wrote as the `bad` example and the corrected line as the `good` example,
-write a `message` that says what to do instead, then run `npx not-twice test`.
+write a `message` that says what to do instead, then run `not-twice test`.
 ```
 
 From then on a correction costs you one sentence, once.
