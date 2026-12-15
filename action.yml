@@ -1,4 +1,4 @@
-name: not-twice
+name: not-twice check
 description: Fail the build when lines added in a pull request break one of your project's own rules
 branding:
   icon: shield
